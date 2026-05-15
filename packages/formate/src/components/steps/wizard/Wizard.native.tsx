@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, TextStyle, ViewStyle } from "react-native";
 import { FormateForm, FormateFormQuestion, FormateFormStep } from "../../../formate"
 import FormateQuestion from "../../FormateQuestion";
 import { FormateLocaleContext } from "../../../utils/locale";
 import { useQuestionVisibility } from "../../../utils/useQuestionVisibility";
+import { useFormateTheme } from "../../../themes";
 
 interface StepsWizardProps {
   form: FormateForm;
@@ -24,6 +25,7 @@ interface StepQuestionsProps {
 }
 
 function StepQuestions({ step, questionsMapped, questionValues, handleQuestionChange, localizedTitle }: StepQuestionsProps) {
+  const theme = useFormateTheme();
   const sortedQuestions = useMemo(
     () => step.questions.sort((a, b) => (a.order || 10000) - (b.order || 10000)),
     [step.questions]
@@ -31,9 +33,20 @@ function StepQuestions({ step, questionsMapped, questionValues, handleQuestionCh
 
   const { visibleQuestions } = useQuestionVisibility(sortedQuestions, questionValues);
 
+  const titleStyle: TextStyle = {
+    fontSize: theme.fontSize.lg,
+    fontWeight: '700',
+    color: theme.colors.textHeading,
+    marginBottom: theme.spacing.md,
+  };
+
+  const stepContentStyle: ViewStyle = {
+    marginBottom: theme.spacing.xl,
+  };
+
   return (
-    <View style={styles.stepContent}>
-      <Text style={styles.title}>{localizedTitle}</Text>
+    <View style={stepContentStyle}>
+      <Text style={titleStyle}>{localizedTitle}</Text>
 
       {visibleQuestions.map((question) => {
         const questionObj = questionsMapped[question.id];
@@ -53,6 +66,9 @@ function StepQuestions({ step, questionsMapped, questionValues, handleQuestionCh
 }
 
 export default ({form: { steps, questions }, initStepValues, initQuestionValues, onSubmit, locales}: StepsWizardProps) => {
+  const theme = useFormateTheme();
+  const { colors, spacing, borderRadius, fontSize } = theme;
+
   const questionsMapped = useMemo(() => questions.reduce((acc, question) => {
     acc[question.id] = question;
     return acc;
@@ -82,24 +98,64 @@ export default ({form: { steps, questions }, initStepValues, initQuestionValues,
     }
   };
 
+  const containerStyle: ViewStyle = {
+    alignSelf: 'stretch',
+  };
+
+  const headerStyle: ViewStyle = {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: spacing.lg,
+  };
+
+  const stepInfoStyle: TextStyle = {
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
+  };
+
+  const dotsContainerStyle: ViewStyle = {
+    flexDirection: 'row',
+  };
+
+  const buttonsContainerStyle: ViewStyle = {
+    flexDirection: 'row',
+  };
+
+  const buttonBaseStyle: ViewStyle = {
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: borderRadius.sm,
+    borderWidth: 1,
+  };
+
+  const buttonTextStyle: TextStyle = {
+    fontSize: fontSize.md,
+  };
+
   return (
     <FormateLocaleContext.Provider value={locales}>
-      <View style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.stepInfo}>
+      <View style={containerStyle}>
+        <View style={headerStyle}>
+          <Text style={stepInfoStyle}>
             {t('Step')} {currentStepIndex + 1} {t('of')} {stepsOrdered.length}
           </Text>
-          <View style={styles.dots}>
-            {stepsOrdered.map((_, idx) => (
-              <View
-                key={idx}
-                style={[
-                  styles.dot,
-                  idx === stepsOrdered.length - 1 ? null : styles.dotMargin,
-                  idx === currentStepIndex ? styles.dotActive : idx < currentStepIndex ? styles.dotCompleted : styles.dotInactive,
-                ]}
-              />
-            ))}
+          <View style={dotsContainerStyle}>
+            {stepsOrdered.map((_, idx) => {
+              const dotStyle: ViewStyle = {
+                width: 8,
+                height: 8,
+                borderRadius: borderRadius.sm / 2,
+                marginRight: idx === stepsOrdered.length - 1 ? 0 : spacing.xs,
+                backgroundColor: idx === currentStepIndex ? colors.primary : idx < currentStepIndex ? colors.success : '#ddd',
+              };
+              return (
+                <View
+                  key={idx}
+                  style={dotStyle}
+                />
+              );
+            })}
           </View>
         </View>
 
@@ -111,20 +167,20 @@ export default ({form: { steps, questions }, initStepValues, initQuestionValues,
           localizedTitle={localizedTitle}
         />
 
-        <View style={styles.buttons}>
+        <View style={buttonsContainerStyle}>
           {currentStepIndex > 0 && (
-            <TouchableOpacity onPress={() => setCurrentStepIndex(currentStepIndex - 1)} style={[styles.button, styles.buttonMargin]}>
-              <Text style={styles.buttonText}>{t('Previous')}</Text>
+            <TouchableOpacity onPress={() => setCurrentStepIndex(currentStepIndex - 1)} style={[buttonBaseStyle, { marginRight: spacing.md, borderColor: colors.border, backgroundColor: colors.background }]}>
+              <Text style={[buttonTextStyle, { color: colors.text }]}>{t('Previous')}</Text>
             </TouchableOpacity>
           )}
           {currentStepIndex < stepsOrdered.length - 1 && (
-            <TouchableOpacity onPress={() => setCurrentStepIndex(currentStepIndex + 1)} style={[styles.button, styles.buttonMargin]}>
-              <Text style={styles.buttonText}>{t('Next')}</Text>
+            <TouchableOpacity onPress={() => setCurrentStepIndex(currentStepIndex + 1)} style={[buttonBaseStyle, { marginRight: spacing.md, borderColor: colors.border, backgroundColor: colors.background }]}>
+              <Text style={[buttonTextStyle, { color: colors.text }]}>{t('Next')}</Text>
             </TouchableOpacity>
           )}
           {currentStepIndex === stepsOrdered.length - 1 && (
-            <TouchableOpacity onPress={handleSubmit} style={styles.buttonPrimary}>
-              <Text style={styles.buttonPrimaryText}>{t('Submit')}</Text>
+            <TouchableOpacity onPress={handleSubmit} style={[buttonBaseStyle, { backgroundColor: colors.primary, borderColor: colors.primary }]}>
+              <Text style={[buttonTextStyle, { color: colors.textInverse }]}>{t('Submit')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -132,74 +188,3 @@ export default ({form: { steps, questions }, initStepValues, initQuestionValues,
     </FormateLocaleContext.Provider>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    alignSelf: 'stretch',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  stepInfo: {
-    fontSize: 14,
-    color: '#666',
-  },
-  dots: {
-    flexDirection: 'row',
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  dotMargin: {
-    marginRight: 4,
-  },
-  dotActive: {
-    backgroundColor: '#007bff',
-  },
-  dotCompleted: {
-    backgroundColor: '#28a745',
-  },
-  dotInactive: {
-    backgroundColor: '#ddd',
-  },
-  stepContent: {
-    marginBottom: 24,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#111',
-    marginBottom: 12,
-  },
-  buttons: {
-    flexDirection: 'row',
-  },
-  button: {
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    backgroundColor: '#fff',
-  },
-  buttonMargin: {
-    marginRight: 12,
-  },
-  buttonText: {
-    color: '#333',
-  },
-  buttonPrimary: {
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 4,
-    backgroundColor: '#007bff',
-  },
-  buttonPrimaryText: {
-    color: '#fff',
-  },
-});

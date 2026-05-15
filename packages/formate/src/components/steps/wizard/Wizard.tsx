@@ -31,7 +31,7 @@ function StepQuestions({ step, questionsMapped, questionValues, handleQuestionCh
   const { visibleQuestions } = useQuestionVisibility(sortedQuestions, questionValues);
 
   return (
-    <div className="formate-step formate-wizard-step" id={`formate-step-${step.order}`} key={step.order} style={{ marginBottom: 24 }}>
+    <div className="formate-step formate-wizard-step" id={`formate-step-${step.order}`} key={step.order}>
       <h2 className="formate-step-title">{localizedTitle}</h2>
 
       {visibleQuestions.map((question) => {
@@ -83,15 +83,15 @@ export default ({form: { steps, questions }, initStepValues, initQuestionValues,
 
   return (
     <FormateLocaleContext.Provider value={locales}>
-    <div className="formate-form formate-wizard" style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 480, margin: '0 auto' }}>
-      <div className="formate-wizard-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <span className="formate-wizard-step-info" style={{ fontSize: 14, color: '#666' }}>
+    <div className="formate-form formate-wizard">
+      <div className="formate-wizard-header">
+        <span className="formate-wizard-step-info">
           {interpolate(
             t('__pos_of_step__', 'Step {current} of {total}'),
             { current: currentStepIndex + 1, total: stepsOrdered.length }
           )}
         </span>
-        <div className="formate-wizard-dots" style={{ display: 'flex', gap: 4 }}>
+        <div className="formate-wizard-dots">
           {stepsOrdered.map((_, idx) => (
             <div
               className="formate-wizard-dot"
@@ -101,7 +101,7 @@ export default ({form: { steps, questions }, initStepValues, initQuestionValues,
                 width: 8,
                 height: 8,
                 borderRadius: '50%',
-                background: idx === currentStepIndex ? '#007bff' : idx < currentStepIndex ? '#28a745' : '#ddd',
+                background: idx === currentStepIndex ? 'var(--formate-color-primary)' : idx < currentStepIndex ? 'var(--formate-color-success)' : 'var(--formate-color-border-light)',
               }}
             />
           ))}
@@ -116,19 +116,19 @@ export default ({form: { steps, questions }, initStepValues, initQuestionValues,
         localizedTitle={localizedTitle}
       />
 
-      <div className="formate-wizard-buttons" style={{ display: 'flex', gap: 12 }}>
+      <div className="formate-wizard-buttons">
         {currentStepIndex > 0 && (
-          <button className="formate-button formate-button-previous" id="formate-button-previous" onClick={() => setCurrentStepIndex(currentStepIndex - 1)} style={{ padding: '8px 16px' }}>
+          <button className="formate-button formate-button-previous" id="formate-button-previous" onClick={() => setCurrentStepIndex(currentStepIndex - 1)}>
             {t('Previous')}
           </button>
         )}
         {currentStepIndex < stepsOrdered.length - 1 && (
-          <button className="formate-button formate-button-next" id="formate-button-next" onClick={() => setCurrentStepIndex(currentStepIndex + 1)} style={{ padding: '8px 16px' }}>
+          <button className="formate-button formate-button-next" id="formate-button-next" onClick={() => setCurrentStepIndex(currentStepIndex + 1)}>
             {t('Next')}
           </button>
         )}
         {currentStepIndex === stepsOrdered.length - 1 && (
-          <button className="formate-button formate-button-submit" id="formate-button-submit" onClick={handleSubmit} style={{ padding: '8px 16px' }}>
+          <button className="formate-button formate-button-submit" id="formate-button-submit" onClick={handleSubmit}>
             {t('Submit')}
           </button>
         )}

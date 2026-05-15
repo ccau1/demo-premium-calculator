@@ -28,8 +28,8 @@ function StepQuestions({ step, questionsMapped, questionValues, handleQuestionCh
   const { visibleQuestions } = useQuestionVisibility(sortedQuestions, questionValues);
 
   return (
-    <div className="formate-step" id={`formate-step-${step.order}`} key={step.order} style={{ marginBottom: 32 }}>
-      <h2 className="formate-step-title" style={{ marginTop: 0, borderBottom: '1px solid #eee', paddingBottom: 8 }}>
+    <div className="formate-step" id={`formate-step-${step.order}`} key={step.order}>
+      <h2 className="formate-step-title">
         {localizedTitle}
       </h2>
 
@@ -79,7 +79,7 @@ export default ({form: { steps, questions }, initQuestionValues, onSubmit, local
 
   return (
     <FormateLocaleContext.Provider value={locales}>
-    <div className="formate-form formate-inline" style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 480, margin: '0 auto' }}>
+    <div className="formate-form formate-inline">
       {stepsOrdered.map((step) => (
         <StepQuestions
           key={step.order}
@@ -90,8 +90,8 @@ export default ({form: { steps, questions }, initQuestionValues, onSubmit, local
         />
       ))}
 
-      <div className="formate-submit-container" style={{ marginTop: 16 }}>
-        <button className="formate-submit-button" onClick={handleSubmit} style={{ padding: '8px 16px' }}>
+      <div className="formate-submit-container">
+        <button className="formate-submit-button" onClick={handleSubmit}>
           {t('Submit')}
         </button>
       </div>

@@ -26,7 +26,7 @@ export default ({ formQuestion, question, value, onChange }: FormateQuestionProp
   const localizedDescription = useLocalizedString(question.description);
 
   return (
-    <div className="formate-question" id={`formate-question-${question.id}`} style={{ marginBottom: 16 }}>
+    <div className="formate-question" id={`formate-question-${question.id}`}>
       {FieldComponent ? (
         <FieldComponent
           id={question.id}
@@ -40,7 +40,7 @@ export default ({ formQuestion, question, value, onChange }: FormateQuestionProp
         <div className="formate-question-unknown">
           <h3 className="formate-question-unknown-label">{localizedLabel}</h3>
           <p className="formate-question-unknown-description">{localizedDescription}</p>
-          <div className="formate-question-unknown-error" style={{ color: 'red' }}>Unknown field type: {question.type}</div>
+          <div className="formate-question-unknown-error">Unknown field type: {question.type}</div>
         </div>
       )}
     </div>

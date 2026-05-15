@@ -1,12 +1,9 @@
 import React from 'react';
-import { Text, StyleSheet } from 'react-native';
+import { Text, TextStyle } from 'react-native';
+import { useFormateTheme } from '../../../themes';
 
 export default ({ message }: { message: string }) => {
-  return <Text style={styles.error}>{message}</Text>;
+  const theme = useFormateTheme();
+  const style: TextStyle = { color: theme.colors.danger };
+  return <Text style={style}>{message}</Text>;
 };
-
-const styles = StyleSheet.create({
-  error: {
-    color: 'red',
-  },
-});

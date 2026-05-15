@@ -1,23 +1,104 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, Modal, ScrollView, TextStyle, ViewStyle } from 'react-native';
 import { SelectFieldUIProps } from ".";
 import { useLocalizedString } from "../../../utils/locale";
+import { useFormateTheme } from "../../../themes";
 
 const SelectField = ({ id, label, required, attributes, value, onChange }: SelectFieldUIProps) => {
+  const theme = useFormateTheme();
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const containerStyle: ViewStyle = {
+    marginBottom: theme.spacing.md,
+  };
+
+  const labelStyle: TextStyle = {
+    fontSize: theme.fontSize.sm,
+    marginBottom: theme.spacing.xs,
+    color: theme.colors.text,
+  };
+
+  const selectorStyle: ViewStyle = {
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.borderRadius.sm,
+    paddingVertical: 10,
+    paddingHorizontal: theme.spacing.md,
+    backgroundColor: theme.colors.background,
+  };
+
+  const selectedTextStyle: TextStyle = {
+    fontSize: theme.fontSize.md,
+    color: theme.colors.text,
+  };
+
+  const placeholderTextStyle: TextStyle = {
+    fontSize: theme.fontSize.md,
+    color: theme.colors.textPlaceholder,
+  };
+
+  const modalOverlayStyle: ViewStyle = {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: theme.colors.overlay,
+  };
+
+  const modalContentStyle: ViewStyle = {
+    backgroundColor: theme.colors.background,
+    borderTopLeftRadius: theme.borderRadius.lg,
+    borderTopRightRadius: theme.borderRadius.lg,
+    paddingVertical: theme.spacing.lg,
+    maxHeight: '60%',
+  };
+
+  const optionStyle: ViewStyle = {
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.borderLight,
+  };
+
+  const optionSelectedStyle: ViewStyle = {
+    backgroundColor: theme.colors.selectedBg,
+  };
+
+  const optionTextStyle: TextStyle = {
+    fontSize: theme.fontSize.md,
+    color: theme.colors.text,
+  };
+
+  const optionTextSelectedStyle: TextStyle = {
+    fontSize: theme.fontSize.md,
+    color: theme.colors.primary,
+    fontWeight: '600',
+  };
+
+  const closeButtonStyle: ViewStyle = {
+    marginTop: theme.spacing.sm,
+    paddingVertical: 14,
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.borderLight,
+  };
+
+  const closeButtonTextStyle: TextStyle = {
+    fontSize: theme.fontSize.md,
+    color: theme.colors.primary,
+  };
+
   const localizedLabel = useLocalizedString(label);
   const localizedPlaceholder = useLocalizedString(attributes.placeholder as string | undefined);
-  const [modalVisible, setModalVisible] = useState(false);
 
   const selectedOption = attributes.options.find((opt) => opt.value === value);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.label}>
+    <View style={containerStyle}>
+      <Text style={labelStyle}>
         {localizedLabel}
         {required && ' *'}
       </Text>
-      <TouchableOpacity style={styles.selector} onPress={() => setModalVisible(true)}>
-        <Text style={selectedOption ? styles.selectedText : styles.placeholderText}>
+      <TouchableOpacity style={selectorStyle} onPress={() => setModalVisible(true)}>
+        <Text style={selectedOption ? selectedTextStyle : placeholderTextStyle}>
           {selectedOption ? useLocalizedString(selectedOption.label) : (localizedPlaceholder || 'Select...')}
         </Text>
       </TouchableOpacity>
@@ -28,29 +109,29 @@ const SelectField = ({ id, label, required, attributes, value, onChange }: Selec
         visible={modalVisible}
         onRequestClose={() => setModalVisible(false)}
       >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
+        <View style={modalOverlayStyle}>
+          <View style={modalContentStyle}>
             <ScrollView>
               {attributes.options.map((option) => (
                 <TouchableOpacity
                   key={option.value}
                   style={[
-                    styles.option,
-                    option.value === value && styles.optionSelected,
+                    optionStyle,
+                    option.value === value && optionSelectedStyle,
                   ]}
                   onPress={() => {
                     onChange(option.value);
                     setModalVisible(false);
                   }}
                 >
-                  <Text style={option.value === value ? styles.optionTextSelected : styles.optionText}>
+                  <Text style={option.value === value ? optionTextSelectedStyle : optionTextStyle}>
                     {useLocalizedString(option.label)}
                   </Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
-            <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
-              <Text style={styles.closeButtonText}>Cancel</Text>
+            <TouchableOpacity style={closeButtonStyle} onPress={() => setModalVisible(false)}>
+              <Text style={closeButtonTextStyle}>Cancel</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -58,73 +139,5 @@ const SelectField = ({ id, label, required, attributes, value, onChange }: Selec
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    marginBottom: 12,
-  },
-  label: {
-    fontSize: 14,
-    marginBottom: 4,
-    color: '#333',
-  },
-  selector: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 4,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    backgroundColor: '#fff',
-  },
-  selectedText: {
-    fontSize: 16,
-    color: '#333',
-  },
-  placeholderText: {
-    fontSize: 16,
-    color: '#999',
-  },
-  modalOverlay: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0,0,0,0.4)',
-  },
-  modalContent: {
-    backgroundColor: '#fff',
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    paddingVertical: 16,
-    maxHeight: '60%',
-  },
-  option: {
-    paddingVertical: 14,
-    paddingHorizontal: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  optionSelected: {
-    backgroundColor: '#e6f0ff',
-  },
-  optionText: {
-    fontSize: 16,
-    color: '#333',
-  },
-  optionTextSelected: {
-    fontSize: 16,
-    color: '#007bff',
-    fontWeight: '600',
-  },
-  closeButton: {
-    marginTop: 8,
-    paddingVertical: 14,
-    alignItems: 'center',
-    borderTopWidth: 1,
-    borderTopColor: '#eee',
-  },
-  closeButtonText: {
-    fontSize: 16,
-    color: '#007bff',
-  },
-});
 
 export default SelectField;

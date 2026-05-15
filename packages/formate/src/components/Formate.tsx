@@ -28,7 +28,7 @@ export default ({ config, initStepValues, initQuestionValues, onSubmit }: Format
   const StepComponent = stepTypeComponentMap[stepType];
 
   if (!StepComponent) {
-    return <div className="formate-error" style={{ color: 'red' }}>Unknown step_type: {stepType}</div>;
+    return <div className="formate-error">Unknown step_type: {stepType}</div>;
   }
 
   return (

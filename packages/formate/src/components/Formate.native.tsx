@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, ViewStyle, TextStyle } from 'react-native';
 import { FormateConfig, FormateStepType } from '../formate';
 import StepsWizard from './steps/wizard/Wizard';
 import StepsInline from './steps/inline/Inline';
+import { useFormateTheme } from '../themes';
 
 interface FormateProps {
   config: FormateConfig;
@@ -25,14 +26,25 @@ const stepTypeComponentMap: Record<FormateStepType, React.FC<{
 };
 
 export default ({ config, initStepValues, initQuestionValues, onSubmit }: FormateProps) => {
+  const theme = useFormateTheme();
   const { form, locales } = config;
   const stepType = form.step_type ?? 'wizard';
   const StepComponent = stepTypeComponentMap[stepType];
 
   if (!StepComponent) {
+    const errorStyle: ViewStyle = {
+      backgroundColor: theme.colors.dangerBg,
+      borderRadius: theme.borderRadius.sm,
+      padding: theme.spacing.md,
+    };
+
+    const errorTextStyle: TextStyle = {
+      color: theme.colors.danger,
+    };
+
     return (
-      <View style={styles.error}>
-        <Text style={styles.errorText}>Unknown step_type: {stepType}</Text>
+      <View style={errorStyle}>
+        <Text style={errorTextStyle}>Unknown step_type: {stepType}</Text>
       </View>
     );
   }
@@ -47,14 +59,3 @@ export default ({ config, initStepValues, initQuestionValues, onSubmit }: Format
     />
   );
 };
-
-const styles = StyleSheet.create({
-  error: {
-    padding: 12,
-    backgroundColor: '#ffebee',
-    borderRadius: 4,
-  },
-  errorText: {
-    color: 'red',
-  },
-});

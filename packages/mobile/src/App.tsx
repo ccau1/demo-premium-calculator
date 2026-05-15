@@ -121,13 +121,13 @@ const InnerApp: React.FC = () => {
 
           <Text style={{ marginTop: 16, marginBottom: 8 }}>Language:</Text>
           <Button
-            title={lang === 'en' ? '🇺🇸 English (active)' : '🇺🇸 English'}
+            title={lang === 'en' ? 'English (active)' : 'English'}
             variant={lang === 'en' ? 'primary' : 'secondary'}
             onPress={() => setLang('en')}
           />
           <View style={{ height: 8 }} />
           <Button
-            title={lang === 'es' ? '🇪🇸 Español (active)' : '🇪🇸 Español'}
+            title={lang === 'es' ? 'Español (active)' : 'Español'}
             variant={lang === 'es' ? 'primary' : 'secondary'}
             onPress={() => setLang('es')}
           />

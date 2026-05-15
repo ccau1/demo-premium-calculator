@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, TextStyle, ViewStyle } from "react-native";
 import { FormateForm, FormateFormQuestion, FormateFormStep } from "../../../formate"
 import FormateQuestion from "../../FormateQuestion";
 import { FormateLocaleContext, useLocalizedString } from "../../../utils/locale";
 import { useQuestionVisibility } from "../../../utils/useQuestionVisibility";
+import { useFormateTheme } from "../../../themes";
 
 interface StepsInlineProps {
   form: FormateForm;
@@ -20,6 +21,7 @@ interface StepQuestionsProps {
 }
 
 function StepQuestions({ step, questionsMapped, questionValues, handleQuestionChange }: StepQuestionsProps) {
+  const theme = useFormateTheme();
   const localizedTitle = useLocalizedString(step.title);
   const sortedQuestions = useMemo(
     () => step.questions.sort((a, b) => (a.order || 10000) - (b.order || 10000)),
@@ -28,9 +30,23 @@ function StepQuestions({ step, questionsMapped, questionValues, handleQuestionCh
 
   const { visibleQuestions } = useQuestionVisibility(sortedQuestions, questionValues);
 
+  const stepStyle: ViewStyle = {
+    marginBottom: theme.spacing.xxl,
+  };
+
+  const titleStyle: TextStyle = {
+    fontSize: theme.fontSize.lg,
+    fontWeight: '700',
+    color: theme.colors.textHeading,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.borderLight,
+    paddingBottom: theme.spacing.sm,
+    marginBottom: theme.spacing.md,
+  };
+
   return (
-    <View key={step.order} style={styles.step}>
-      <Text style={styles.title}>{localizedTitle}</Text>
+    <View key={step.order} style={stepStyle}>
+      <Text style={titleStyle}>{localizedTitle}</Text>
 
       {visibleQuestions.map((question) => {
         const questionObj = questionsMapped[question.id];
@@ -50,6 +66,9 @@ function StepQuestions({ step, questionsMapped, questionValues, handleQuestionCh
 }
 
 export default ({form: { steps, questions }, initQuestionValues, onSubmit, locales}: StepsInlineProps) => {
+  const theme = useFormateTheme();
+  const { colors, spacing, borderRadius, fontSize } = theme;
+
   const questionsMapped = useMemo(() => questions.reduce((acc, question) => {
     acc[question.id] = question;
     return acc;
@@ -76,9 +95,30 @@ export default ({form: { steps, questions }, initQuestionValues, onSubmit, local
     }
   };
 
+  const containerStyle: ViewStyle = {
+    alignSelf: 'stretch',
+  };
+
+  const submitContainerStyle: ViewStyle = {
+    marginTop: spacing.lg,
+  };
+
+  const buttonStyle: ViewStyle = {
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: borderRadius.sm,
+    backgroundColor: colors.primary,
+    alignSelf: 'flex-start',
+  };
+
+  const buttonTextStyle: TextStyle = {
+    color: colors.textInverse,
+    fontSize: fontSize.md,
+  };
+
   return (
     <FormateLocaleContext.Provider value={locales}>
-      <View style={styles.container}>
+      <View style={containerStyle}>
         {stepsOrdered.map((step) => (
           <StepQuestions
             key={step.order}
@@ -89,43 +129,12 @@ export default ({form: { steps, questions }, initQuestionValues, onSubmit, local
           />
         ))}
 
-        <View style={styles.submitContainer}>
-          <TouchableOpacity onPress={handleSubmit} style={styles.button}>
-            <Text style={styles.buttonText}>Submit</Text>
+        <View style={submitContainerStyle}>
+          <TouchableOpacity onPress={handleSubmit} style={buttonStyle}>
+            <Text style={buttonTextStyle}>Submit</Text>
           </TouchableOpacity>
         </View>
       </View>
     </FormateLocaleContext.Provider>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    alignSelf: 'stretch',
-  },
-  step: {
-    marginBottom: 32,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#111',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-    paddingBottom: 8,
-    marginBottom: 12,
-  },
-  submitContainer: {
-    marginTop: 16,
-  },
-  button: {
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 4,
-    backgroundColor: '#007bff',
-    alignSelf: 'flex-start',
-  },
-  buttonText: {
-    color: '#fff',
-  },
-});

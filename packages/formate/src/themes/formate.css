@@ -1,0 +1,255 @@
+:root {
+  --formate-color-primary: #007bff;
+  --formate-color-success: #28a745;
+  --formate-color-danger: red;
+  --formate-color-danger-bg: #ffebee;
+  --formate-color-text: #333333;
+  --formate-color-text-secondary: #666666;
+  --formate-color-text-heading: #111111;
+  --formate-color-text-placeholder: #999999;
+  --formate-color-text-inverse: #ffffff;
+  --formate-color-border: #cccccc;
+  --formate-color-border-light: #eeeeee;
+  --formate-color-background: #ffffff;
+  --formate-color-overlay: rgba(0, 0, 0, 0.4);
+  --formate-color-selected-bg: #e6f0ff;
+
+  --formate-space-xs: 4px;
+  --formate-space-sm: 8px;
+  --formate-space-md: 12px;
+  --formate-space-lg: 16px;
+  --formate-space-xl: 24px;
+  --formate-space-xxl: 32px;
+
+  --formate-radius-sm: 4px;
+  --formate-radius-lg: 12px;
+
+  --formate-font-size-sm: 14px;
+  --formate-font-size-md: 16px;
+  --formate-font-size-lg: 20px;
+}
+
+/* Form root */
+.formate-form {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  max-width: 480px;
+  margin: 0 auto;
+  color: var(--formate-color-text);
+}
+
+/* Error banner (unknown step_type) */
+.formate-error {
+  padding: var(--formate-space-md);
+  background-color: var(--formate-color-danger-bg);
+  border-radius: var(--formate-radius-sm);
+  color: var(--formate-color-danger);
+}
+
+/* Inline layout */
+.formate-inline {
+}
+
+/* Wizard layout */
+.formate-wizard {
+}
+
+/* Wizard header */
+.formate-wizard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--formate-space-lg);
+}
+
+.formate-wizard-step-info {
+  font-size: var(--formate-font-size-sm);
+  color: var(--formate-color-text-secondary);
+}
+
+.formate-wizard-dots {
+  display: flex;
+  gap: var(--formate-space-xs);
+}
+
+.formate-wizard-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--formate-color-border-light);
+}
+
+/* Step */
+.formate-step {
+  margin-bottom: var(--formate-space-xl);
+}
+
+.formate-inline .formate-step {
+  margin-bottom: var(--formate-space-xxl);
+}
+
+.formate-step-title {
+  margin-top: 0;
+  margin-bottom: var(--formate-space-md);
+  padding-bottom: var(--formate-space-sm);
+  font-size: var(--formate-font-size-lg);
+  font-weight: 700;
+  color: var(--formate-color-text-heading);
+  border-bottom: 1px solid var(--formate-color-border-light);
+}
+
+.formate-wizard-step .formate-step-title {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Question wrapper */
+.formate-question-wrapper {
+}
+
+/* Question */
+.formate-question {
+  margin-bottom: var(--formate-space-lg);
+}
+
+.formate-question-unknown {
+}
+
+.formate-question-unknown-label {
+  font-size: var(--formate-font-size-md);
+  font-weight: 600;
+  color: var(--formate-color-text-heading);
+  margin: 0 0 var(--formate-space-xs) 0;
+}
+
+.formate-question-unknown-description {
+  font-size: var(--formate-font-size-sm);
+  color: var(--formate-color-text-secondary);
+  margin: 0 0 var(--formate-space-xs) 0;
+}
+
+.formate-question-unknown-error {
+  color: var(--formate-color-danger);
+}
+
+/* Field root */
+.formate-field {
+  margin-bottom: var(--formate-space-md);
+}
+
+.formate-text-field {
+}
+
+.formate-number-field {
+}
+
+.formate-select-field {
+}
+
+/* Field label */
+.formate-field-label {
+  display: block;
+  font-size: var(--formate-font-size-sm);
+  margin-bottom: var(--formate-space-xs);
+  color: var(--formate-color-text);
+}
+
+/* Field input (text, number, select) */
+.formate-field-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--formate-space-sm) var(--formate-space-md);
+  font-size: var(--formate-font-size-md);
+  color: var(--formate-color-text);
+  background-color: var(--formate-color-background);
+  border: 1px solid var(--formate-color-border);
+  border-radius: var(--formate-radius-sm);
+}
+
+.formate-field-input:focus {
+  outline: none;
+  border-color: var(--formate-color-primary);
+}
+
+.formate-field-input::placeholder {
+  color: var(--formate-color-text-placeholder);
+}
+
+/* Select specific */
+.formate-select-field-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--formate-space-md) center;
+  padding-right: calc(var(--formate-space-md) + 20px);
+}
+
+.formate-select-field-placeholder {
+  color: var(--formate-color-text-placeholder);
+}
+
+.formate-select-field-option {
+}
+
+/* Error message */
+.formate-error-message {
+  font-size: var(--formate-font-size-sm);
+  color: var(--formate-color-danger);
+  margin-top: var(--formate-space-xs);
+}
+
+/* Buttons */
+.formate-wizard-buttons {
+  display: flex;
+  gap: var(--formate-space-md);
+}
+
+.formate-button {
+  padding: var(--formate-space-sm) var(--formate-space-md);
+  font-size: var(--formate-font-size-md);
+  border: 1px solid var(--formate-color-border);
+  border-radius: var(--formate-radius-sm);
+  background-color: var(--formate-color-background);
+  color: var(--formate-color-text);
+  cursor: pointer;
+}
+
+.formate-button:hover {
+  background-color: var(--formate-color-border-light);
+}
+
+.formate-button-previous {
+}
+
+.formate-button-next {
+}
+
+.formate-button-submit {
+  background-color: var(--formate-color-primary);
+  border-color: var(--formate-color-primary);
+  color: var(--formate-color-text-inverse);
+}
+
+.formate-button-submit:hover {
+  opacity: 0.9;
+}
+
+/* Inline submit container */
+.formate-submit-container {
+  margin-top: var(--formate-space-lg);
+}
+
+.formate-submit-button {
+  padding: var(--formate-space-sm) var(--formate-space-md);
+  font-size: var(--formate-font-size-md);
+  border: 1px solid var(--formate-color-primary);
+  border-radius: var(--formate-radius-sm);
+  background-color: var(--formate-color-primary);
+  color: var(--formate-color-text-inverse);
+  cursor: pointer;
+}
+
+.formate-submit-button:hover {
+  opacity: 0.9;
+}

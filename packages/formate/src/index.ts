@@ -44,4 +44,13 @@ export { default as ErrorMessage } from './components/formFields/ErrorMessage/Er
 
 export { Formate, FormateQuestion, StepsWizard, StepsInline } from './components';
 
+export type { FormateTheme } from './themes';
+export {
+  defaultTheme,
+  mergeTheme,
+  FormateThemeProvider,
+  useFormateTheme,
+} from './themes';
+export type { FormateThemeProviderProps } from './themes';
+
 export { data as simpleMockData } from './mockData/simple';

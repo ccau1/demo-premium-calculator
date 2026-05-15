@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, TextStyle, ViewStyle } from 'react-native';
 import { FormateFormQuestion, FormateFormQuestionInstance } from "../../formate";
 import TextFieldUI from "../formFields/TextField/ui";
 import NumberFieldUI from "../formFields/NumberField/ui";
 import SelectFieldUI from "../formFields/SelectField/ui";
 import { useLocalizedString } from "../../utils/locale";
+import { useFormateTheme } from "../../themes";
 
 interface FormateQuestionProps {
   formQuestion: FormateFormQuestionInstance;
@@ -23,12 +24,34 @@ const fieldTypeComponentMap: Record<
 };
 
 export default ({ formQuestion, question, value, onChange }: FormateQuestionProps) => {
+  const theme = useFormateTheme();
+
+  const containerStyle: ViewStyle = {
+    marginBottom: theme.spacing.lg,
+  };
+
+  const labelStyle: TextStyle = {
+    fontSize: theme.fontSize.md,
+    fontWeight: '600',
+    color: theme.colors.text,
+  };
+
+  const descriptionStyle: TextStyle = {
+    fontSize: theme.fontSize.sm,
+    color: theme.colors.textSecondary,
+    marginBottom: theme.spacing.xs,
+  };
+
+  const errorStyle: TextStyle = {
+    color: theme.colors.danger,
+  };
+
   const FieldComponent = fieldTypeComponentMap[question.type];
   const localizedLabel = useLocalizedString(question.label);
   const localizedDescription = useLocalizedString(question.description);
 
   return (
-    <View style={styles.container}>
+    <View style={containerStyle}>
       {FieldComponent ? (
         <FieldComponent
           id={question.id}
@@ -40,30 +63,11 @@ export default ({ formQuestion, question, value, onChange }: FormateQuestionProp
         />
       ) : (
         <View>
-          <Text style={styles.label}>{localizedLabel}</Text>
-          <Text style={styles.description}>{localizedDescription}</Text>
-          <Text style={styles.error}>Unknown field type: {question.type}</Text>
+          <Text style={labelStyle}>{localizedLabel}</Text>
+          <Text style={descriptionStyle}>{localizedDescription}</Text>
+          <Text style={errorStyle}>Unknown field type: {question.type}</Text>
         </View>
       )}
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    marginBottom: 16,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-  },
-  description: {
-    fontSize: 14,
-    color: '#666',
-    marginBottom: 4,
-  },
-  error: {
-    color: 'red',
-  },
-});

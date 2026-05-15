@@ -1,4 +1,5 @@
 @import '@demo/fe-shared-ui/themes/index.css';
+@import '@demo/formate/themes/formate.css';
 
 * {
   box-sizing: border-box;
