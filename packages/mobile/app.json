@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Demo Mobile",
+    "slug": "demo-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.demo.mobile"
+    },
+    "android": {
+      "package": "com.demo.mobile"
+    }
+  }
+}

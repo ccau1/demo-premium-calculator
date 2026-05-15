@@ -1,0 +1,12 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@demo/fe-shared": ["../fe-shared/src"],
+      "@demo/fe-shared-ui": ["../fe-shared-ui/src"],
+      "@demo/formate": ["../formate/src"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "demo-premium-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo with React (Vite + Electron), React Native, shared packages, and Go server",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "dev:mobile": "pnpm --filter mobile start",
+    "dev:server": "pnpm --filter server dev",
+    "build:server": "pnpm --filter server build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

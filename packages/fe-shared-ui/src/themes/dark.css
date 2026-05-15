@@ -1,0 +1,13 @@
+[data-theme="dark"] {
+  --bg-page: #111111;
+  --bg-card: #1e1e1e;
+  --bg-button-primary: #0a84ff;
+  --bg-button-secondary: #8e8e93;
+  --bg-button-disabled: #555555;
+  --text-primary: #e0e0e0;
+  --text-heading: #ffffff;
+  --text-button: #ffffff;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --header-bg: #1c1c1e;
+  --header-border: #333333;
+}

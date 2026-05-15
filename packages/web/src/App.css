@@ -1,0 +1,15 @@
+.app {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+.app__content {
+  padding: 16px;
+  flex: 1;
+}
+
+.app__content > .demo-card {
+  max-width: 600px;
+}

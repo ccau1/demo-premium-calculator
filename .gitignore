@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+storybook-static/
+.next/
+
+# Monorepo / tooling
+.turbo/
+.pids/
+
+# Test / coverage
+coverage/
+playwright-report/
+test-results/
+
+# Go
+vendor/
+*.exe
+*.dll
+*.so
+*.dylib
+bin/
+
+# Mobile
+*.apk
+*.aab
+*.ipa
+android/app/build/
+ios/build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# Expo
+.expo/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+
+
+# Expo managed workflow — native dirs are generated on demand
+packages/mobile/ios/
+packages/mobile/android/

@@ -1,0 +1,18 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: packages/server/Dockerfile
+    container_name: demo-server
+    ports:
+      - "8081:8080"
+
+  web:
+    build:
+      context: .
+      dockerfile: packages/web/Dockerfile
+    container_name: demo-web
+    ports:
+      - "3030:80"
+    depends_on:
+      - server

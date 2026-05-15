@@ -1,0 +1,6 @@
+.demo-card {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
